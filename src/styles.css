@@ -1,0 +1,1451 @@
+:root {
+  /* Default & Home / Tarot de la Sorcière — Midnight Ink, Burnished Copper-Bronze & Bone Ivory */
+  --bg: #0e0b09;
+  --bg-elevated: #1a1511;
+  --bg-card: #15110e;
+  --bg-card-hover: #201a14;
+  --bg-reversed: #211512;
+  --header-bg: rgba(14, 11, 9, 0.96);
+  --gold: #c9914a;
+  --gold-bright: #e5b777;
+  --gold-dim: rgba(201, 145, 74, 0.3);
+  --gold-faint: rgba(201, 145, 74, 0.11);
+  --glow-top: rgba(201, 145, 74, 0.16);
+  --accent-secondary: #a86c3a;
+  --cream: #f3ede2;
+  --parchment: #d4c8b6;
+  --muted: #9a8c7a;
+  --border: rgba(201, 145, 74, 0.23);
+  --border-strong: rgba(201, 145, 74, 0.46);
+  --serif: Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Tarot Hermétique — Monochrome Occult Engraving, Obsidian Ink, Alabaster Parchment & Lunar Pewter */
+[data-deck='hermetique'] {
+  --bg: #090a0d;
+  --bg-elevated: #13151b;
+  --bg-card: #101217;
+  --bg-card-hover: #191c24;
+  --bg-reversed: #181316;
+  --header-bg: rgba(9, 10, 13, 0.96);
+  --gold: #c8cfd8;
+  --gold-bright: #eef1f5;
+  --gold-dim: rgba(200, 207, 216, 0.28);
+  --gold-faint: rgba(200, 207, 216, 0.1);
+  --glow-top: rgba(226, 232, 240, 0.12);
+  --accent-secondary: #8c96a6;
+  --cream: #f2efe8;
+  --parchment: #d4d1c9;
+  --muted: #8c919b;
+  --border: rgba(212, 216, 224, 0.22);
+  --border-strong: rgba(226, 230, 238, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--cream);
+  font-family: var(--sans);
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+button,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+.theme-root {
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--cream);
+  transition: background-color 0.22s ease;
+}
+
+.theme-root[data-deck='sorciere'] {
+  background-image:
+    radial-gradient(ellipse 85% 36% at 50% 0%, rgba(201, 145, 74, 0.16), transparent 68%),
+    radial-gradient(circle at 86% 20%, rgba(168, 108, 58, 0.09), transparent 42%);
+  background-attachment: fixed;
+}
+
+.theme-root[data-deck='hermetique'] {
+  background-image:
+    radial-gradient(ellipse 75% 32% at 50% 0%, rgba(226, 232, 240, 0.1), transparent 65%),
+    radial-gradient(circle at 18% 24%, rgba(148, 163, 184, 0.06), transparent 44%);
+  background-attachment: fixed;
+}
+
+.has-reading-dock {
+  padding-bottom: calc(96px + var(--safe-bottom));
+}
+
+/* =========================================================
+   HOME SCREEN — DECK SELECTOR
+   ========================================================= */
+.home-shell {
+  min-height: 100dvh;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: calc(26px + var(--safe-top)) 16px calc(32px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.home-shell.has-reading-dock {
+  padding-bottom: calc(116px + var(--safe-bottom));
+}
+
+.home-hero {
+  text-align: center;
+  padding: 8px 8px 4px;
+}
+
+.home-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.home-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+}
+
+.home-subtitle {
+  margin: 8px auto 0;
+  max-width: 340px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.deck-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.deck-card {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  border-radius: 18px;
+  padding: 20px 18px 18px;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.deck-card:active {
+  transform: scale(0.985);
+}
+
+.deck-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 13px;
+  pointer-events: none;
+}
+
+/* Tarot de la Sorcière card DA */
+.deck-card--sorciere {
+  background:
+    radial-gradient(circle at 86% 20%, rgba(201, 145, 74, 0.24), transparent 52%),
+    radial-gradient(circle at 14% 82%, rgba(168, 108, 58, 0.14), transparent 48%),
+    linear-gradient(150deg, #211912 0%, #100d0a 100%);
+  border: 1px solid rgba(201, 145, 74, 0.52);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.deck-card--sorciere::before {
+  border: 1px solid rgba(201, 145, 74, 0.22);
+}
+
+/* Tarot Hermétique card DA */
+.deck-card--hermetique {
+  background:
+    radial-gradient(circle at 84% 22%, rgba(226, 232, 240, 0.15), transparent 50%),
+    radial-gradient(circle at 16% 84%, rgba(148, 163, 184, 0.1), transparent 46%),
+    linear-gradient(150deg, #171a22 0%, #090a0e 100%);
+  border: 1px solid rgba(212, 218, 228, 0.46);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+.deck-card--hermetique::before {
+  border: 1px solid rgba(212, 218, 228, 0.18);
+}
+
+.deck-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.deck-card-emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.deck-card--sorciere .deck-card-emblem {
+  background: rgba(201, 145, 74, 0.14);
+  border: 1px solid rgba(201, 145, 74, 0.44);
+  color: #e5b777;
+}
+
+.deck-card--hermetique .deck-card-emblem {
+  background: rgba(226, 232, 240, 0.1);
+  border: 1px solid rgba(212, 218, 228, 0.4);
+  color: #eef1f5;
+}
+
+.deck-card-count {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.deck-card--sorciere .deck-card-count {
+  background: rgba(201, 145, 74, 0.14);
+  border: 1px solid rgba(201, 145, 74, 0.36);
+  color: #e5b777;
+}
+
+.deck-card--hermetique .deck-card-count {
+  background: rgba(226, 232, 240, 0.1);
+  border: 1px solid rgba(212, 218, 228, 0.34);
+  color: #dfe4ec;
+}
+
+.deck-card-body {
+  position: relative;
+  z-index: 1;
+}
+
+.deck-card-title {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #f7f3eb;
+  line-height: 1.26;
+}
+
+.deck-card-subtitle {
+  margin: 0 0 6px;
+  font-size: 0.76rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.deck-card--sorciere .deck-card-subtitle {
+  color: #d9a059;
+}
+
+.deck-card--hermetique .deck-card-subtitle {
+  color: #bcc5d2;
+}
+
+.deck-card-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: rgba(242, 236, 225, 0.76);
+}
+
+.deck-card-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.deck-card--sorciere .deck-card-footer {
+  color: #e5b777;
+}
+
+.deck-card--hermetique .deck-card-footer {
+  color: #eef1f5;
+}
+
+/* =========================================================
+   DECK LIST SHELL
+   ========================================================= */
+.app-shell {
+  min-height: 100dvh;
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(24px + var(--safe-bottom));
+}
+
+.app-shell.has-reading-dock {
+  padding-bottom: calc(116px + var(--safe-bottom));
+}
+
+/* Sticky Top Header */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: calc(12px + var(--safe-top)) 14px 12px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 11px;
+}
+
+.brand-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.home-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--gold-bright);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.home-back-btn:active {
+  background: var(--bg-card-hover);
+}
+
+.brand-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand-star {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-count {
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 9px;
+  background: var(--gold-faint);
+  flex-shrink: 0;
+}
+
+/* Search Bar */
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.search-box.no-filters {
+  margin-bottom: 2px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 13px;
+  color: var(--gold);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.search-input {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 11px 38px 11px 40px;
+  font-size: 0.94rem;
+  color: var(--cream);
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.search-input::placeholder {
+  color: var(--muted);
+}
+
+.search-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold-faint);
+}
+
+.search-clear {
+  position: absolute;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.search-clear:active {
+  background: var(--gold-faint);
+  color: var(--cream);
+}
+
+/* Filter Chips */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--parchment);
+  font-size: 0.83rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.filter-chip.active {
+  background: var(--chip-accent, var(--gold));
+  border-color: var(--chip-accent, var(--gold));
+  color: #12100e;
+  font-weight: 600;
+}
+
+.filter-chip-count {
+  font-size: 0.74rem;
+  opacity: 0.75;
+}
+
+/* Card List */
+.list-container {
+  padding: 12px 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px 2px;
+  color: var(--section-accent, var(--gold));
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-dim), transparent);
+}
+
+.cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-row-wrap {
+  display: flex;
+  align-items: stretch;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  overflow: hidden;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+[data-deck='hermetique'] .card-row-wrap {
+  border-radius: 10px;
+}
+
+.card-row-wrap.pinned {
+  border-color: var(--gold);
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+.card-row-main {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 8px 11px 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.card-row-main:active {
+  background: var(--bg-card-hover);
+}
+
+.card-pin-btn {
+  flex: 0 0 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.card-pin-btn:active {
+  background: var(--gold-faint);
+}
+
+.card-pin-btn.pinned {
+  color: var(--gold-bright);
+  background: var(--gold-faint);
+}
+
+.card-badge {
+  flex: 0 0 44px;
+  height: 52px;
+  border-radius: 8px;
+  border: 1px solid var(--row-accent, var(--gold));
+  background: linear-gradient(180deg, var(--gold-faint), rgba(0, 0, 0, 0.35));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--row-accent, var(--gold));
+  position: relative;
+}
+
+[data-deck='hermetique'] .card-badge {
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(226, 232, 240, 0.08), rgba(0, 0, 0, 0.45));
+}
+
+.card-badge::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+[data-deck='hermetique'] .card-badge::after {
+  border-radius: 3px;
+}
+
+.card-badge-num {
+  font-family: var(--serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.card-badge-hebrew {
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--gold-bright);
+}
+
+.card-badge-roman-sub {
+  font-family: var(--serif);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  line-height: 1;
+}
+
+.card-row-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-row-name {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin: 0 0 3px;
+  line-height: 1.22;
+}
+
+.card-row-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 54px 20px;
+  color: var(--muted);
+}
+
+.empty-state-star {
+  color: var(--gold);
+  opacity: 0.45;
+  margin-bottom: 12px;
+}
+
+.empty-state-title {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  color: var(--parchment);
+}
+
+.empty-state-hint {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+}
+
+.reset-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--gold-faint);
+  color: var(--gold-bright);
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+/* =========================================================
+   DETAIL SCREEN
+   ========================================================= */
+.detail-shell {
+  min-height: 100dvh;
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(36px + var(--safe-bottom));
+}
+
+.detail-shell.has-reading-dock {
+  padding-bottom: calc(122px + var(--safe-bottom));
+}
+
+.detail-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(12px + var(--safe-top)) 12px 12px;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 11px 7px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--gold-bright);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.back-btn:active {
+  background: var(--bg-card-hover);
+}
+
+.detail-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pin-detail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--parchment);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pin-detail-btn.pinned {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #11100e;
+}
+
+.font-btn {
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--parchment);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.font-btn.active {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: var(--gold-faint);
+}
+
+.detail-content {
+  padding: 16px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Ornate Header Frame */
+.tarot-frame {
+  position: relative;
+  border: 1px solid var(--detail-accent, var(--gold));
+  border-radius: 16px;
+  padding: 20px 18px 18px;
+  background:
+    radial-gradient(circle at 50% 0%, var(--glow-top), transparent 68%),
+    var(--bg-card);
+  text-align: center;
+}
+
+[data-deck='hermetique'] .tarot-frame {
+  border-radius: 10px;
+}
+
+.tarot-frame::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+[data-deck='hermetique'] .tarot-frame::before {
+  border-radius: 6px;
+}
+
+.frame-ornament-top {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin: -4px auto 10px;
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+/* Hermétique top corner metadata bar (like the real card: Hebrew left, Roman right) */
+.hermetic-card-corners {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 6px;
+  font-family: var(--serif);
+  color: var(--gold-bright);
+}
+
+.hermetic-corner-hebrew {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.hermetic-corner-roman {
+  font-size: 0.92rem;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+.detail-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--detail-accent, var(--gold));
+  margin-bottom: 8px;
+}
+
+.detail-roman {
+  font-family: var(--serif);
+  font-size: 0.96rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.detail-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.58rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cream);
+  line-height: 1.2;
+}
+
+.detail-subtitle {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  font-weight: 500;
+}
+
+.detail-esoteric-title {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--parchment);
+}
+
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px auto;
+  max-width: 220px;
+  color: var(--gold);
+}
+
+.ornament-divider span {
+  flex: 1;
+  height: 1px;
+  background: var(--gold-dim);
+}
+
+.keywords-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+.keywords-wrap--left {
+  justify-content: flex-start;
+}
+
+.keyword-pill {
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--gold-faint);
+  border: 1px solid var(--gold-dim);
+  color: var(--parchment);
+}
+
+.keyword-pill--reversed {
+  background: rgba(205, 118, 96, 0.12);
+  border-color: rgba(205, 118, 96, 0.34);
+  color: #e9c0b5;
+}
+
+[data-deck='hermetique'] .keyword-pill {
+  border-radius: 6px;
+}
+
+/* Reading Blocks */
+.reading-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+}
+
+[data-deck='hermetique'] .reading-section {
+  border-radius: 10px;
+}
+
+.reading-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.reading-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reading-text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--reading-size, 1.04rem);
+  line-height: 1.68;
+  color: var(--cream);
+}
+
+/* Traditional keywords block (Sorcière Major Arcana) */
+.traditional-section {
+  background: linear-gradient(160deg, #1b150f 0%, #130f0b 100%);
+  border: 1px solid rgba(201, 145, 74, 0.34);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+/* Hebrew / Kabbalah Correspondence block (Hermétique) */
+.kabbale-section {
+  background:
+    radial-gradient(circle at 12% 50%, rgba(226, 232, 240, 0.1), transparent 55%),
+    linear-gradient(160deg, #151820 0%, #0e1015 100%);
+  border: 1px solid rgba(212, 218, 228, 0.34);
+  border-radius: 10px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kabbale-glyph-box {
+  flex: 0 0 54px;
+  height: 58px;
+  border-radius: 8px;
+  border: 1px solid rgba(226, 232, 240, 0.42);
+  background: rgba(226, 232, 240, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  color: #f4f6f9;
+  text-shadow: 0 0 12px rgba(226, 232, 240, 0.35);
+}
+
+.kabbale-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.kabbale-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.kabbale-title {
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.kabbale-sub {
+  margin-top: 2px;
+  font-size: 0.82rem;
+  color: var(--parchment);
+  opacity: 0.85;
+}
+
+/* Reversed Section */
+.reversed-section {
+  background: var(--bg-reversed);
+  border: 1px solid rgba(200, 125, 100, 0.34);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+[data-deck='hermetique'] .reversed-section {
+  border-radius: 10px;
+  border-color: rgba(186, 134, 138, 0.34);
+}
+
+.reversed-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #dfa08a;
+}
+
+.detail-footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.nav-card-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--cream);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.nav-card-btn.next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.nav-card-btn:active {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+
+.nav-card-dir {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nav-card-label {
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  color: var(--gold-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.booklet-page-note {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+/* =========================================================
+   TIRAGE EN COURS — FLOATING SHORTCUTS DOCK & DRAWER
+   ========================================================= */
+.reading-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 0 10px calc(10px + var(--safe-bottom));
+  pointer-events: none;
+}
+
+.reading-dock-inner {
+  pointer-events: auto;
+  max-width: 660px;
+  margin: 0 auto;
+  background: rgba(18, 14, 11, 0.96);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: 0 -4px 28px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 9px 11px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-deck='hermetique'] .reading-dock-inner {
+  background: rgba(13, 15, 20, 0.96);
+}
+
+.reading-dock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reading-dock-title-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  color: var(--gold-bright);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.reading-dock-badge {
+  background: var(--gold);
+  color: #11100e;
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.reading-dock-manage {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px 9px;
+  color: var(--parchment);
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reading-chips-row {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 1px;
+}
+
+.reading-chips-row::-webkit-scrollbar {
+  display: none;
+}
+
+.reading-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--cream);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  max-width: 190px;
+}
+
+.reading-chip.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #11100e;
+  font-weight: 700;
+}
+
+.reading-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.reading-chip.active .reading-chip-dot {
+  background: #11100e !important;
+}
+
+.reading-chip-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Expanded Drawer Overlay */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.drawer-sheet {
+  width: 100%;
+  max-width: 680px;
+  max-height: 78dvh;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border-strong);
+  border-radius: 20px 20px 0 0;
+  padding: 16px 16px calc(20px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.drawer-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  color: var(--gold-bright);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(215, 115, 100, 0.4);
+  background: rgba(215, 115, 100, 0.12);
+  color: #ebb0a6;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.drawer-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--parchment);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.drawer-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.drawer-item-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 8px 11px 12px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.drawer-item-index {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold-faint);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-bright);
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.drawer-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.drawer-item-name {
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.drawer-item-deck {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.drawer-item-remove {
+  width: 40px;
+  height: 100%;
+  min-height: 48px;
+  background: transparent;
+  border: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.drawer-item-remove:active {
+  color: #ebb0a6;
+  background: rgba(215, 115, 100, 0.12);
+}

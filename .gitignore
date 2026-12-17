@@ -1,0 +1,11 @@
+node_modules/
+dist/
+Tarot de la Sorcière et de la roue de l'année/
+Tarot Hermétique/
+.DS_Store
+*.local
+*.tsbuildinfo
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
